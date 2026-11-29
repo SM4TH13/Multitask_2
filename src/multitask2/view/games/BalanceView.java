@@ -18,7 +18,7 @@ public final class BalanceView implements GameView {
   /** État de jeu lu pour produire le dessin. */
   private final Balance balance;
   
-  public final String touch = "LEFT | RIGHT";
+  public final String touch = "← | →";
 
   /**
    * Crée une vue associée au mini-jeu fourni.
