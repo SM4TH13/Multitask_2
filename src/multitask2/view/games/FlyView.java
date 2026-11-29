@@ -1,7 +1,6 @@
 package multitask2.view.games;
 
 import java.awt.Color;
-import java.awt.Font;
 import java.awt.Graphics2D;
 import java.awt.Rectangle;
 import java.util.Objects;
@@ -15,7 +14,7 @@ public final class FlyView implements GameView {
 
   private static final Color WALL_COLOR = new Color(150, 150, 150);
   
-  private final String touch = "SPACE";
+  private final String touche = "SPACE";
 
   private final Fly fly;
 
@@ -50,7 +49,7 @@ public final class FlyView implements GameView {
     graphics.setColor(FLY_COLOR);
     graphics.fillOval(centerX - diameter / 2, centerY - diameter / 2, diameter, diameter);    
     
-    GameView.showTouch(graphics, touch, area);
+    GameView.showTouch(graphics, touche, area);
     
   }
   

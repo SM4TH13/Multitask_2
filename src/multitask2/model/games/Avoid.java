@@ -10,6 +10,7 @@ import java.util.Random;
 
 import com.github.forax.zen.KeyboardEvent.Key;
 
+
 /**
  * Mini-jeu d'esquive : le joueur change de rangée pour éviter des missiles qui
  * traversent horizontalement la zone de jeu de gauche à droite.
@@ -29,7 +30,7 @@ public final class Avoid implements Game {
   /** Nombre de rangées disponibles pour le joueur et les missiles. */
   public static final int ROWS = 5;
   /** Vitesse de déplacement initiale d'un missile, en unités par seconde. */
-  private static final double BASE_MISSILE_SPEED = 15;
+  private static final double BASE_MISSILE_SPEED = 7.5;
   /** Intervalle initial entre deux apparitions de missiles, en secondes. */
   private static final double BASE_SPAWN_INTERVAL = 1.5;
 

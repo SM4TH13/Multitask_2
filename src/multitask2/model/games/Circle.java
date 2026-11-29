@@ -25,7 +25,7 @@ public final class Circle implements Game {
 
   public static final double MISSILE_RADIUS = 3;
 
-  private static final double BASE_MISSILE_SPEED = 10;
+  private static final double BASE_MISSILE_SPEED = 7.5;
 
   private static final double BASE_SPAWN_INTERVAL = 1.8;
 
