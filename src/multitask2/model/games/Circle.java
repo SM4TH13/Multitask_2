@@ -25,24 +25,35 @@ public final class Circle implements Game {
 
   public static final double MISSILE_RADIUS = 3;
 
-  private static final double BASE_MISSILE_SPEED = 10;
+  private static final double BASE_MISSILE_SPEED = 30;
 
-  private static final double BASE_SPAWN_INTERVAL = 1.8;
+  private static final double WAITING_INTERVAL = 3.0;
 
+  private static final double BASE_SPAWN_INTERVAL = WAITING_INTERVAL + 3.0;
+  
   private static final double BASE_GAP_ANGLE = Math.toRadians(60);
 
   private static final double RING_ROTATION_SPEED = 3.0;
 
-  public record Missile(double x, double y) {
+  public record Missile(double x, double y, double waitTime) {
+
+    private boolean launching() {
+      return waitTime <= 0;
+    }
+
     private Missile moveTowardsCenter(double step) {
       double dx = CENTER_X - x;
       double dy = CENTER_Y - y;
       double dist = Math.hypot(dx, dy);
       if (dist <= step || dist == 0) {
-        return new Missile(CENTER_X, CENTER_Y);
+        return new Missile(CENTER_X, CENTER_Y, 0);
       }
       double ratio = step / dist;
-      return new Missile(x + dx * ratio, y + dy * ratio);
+      return new Missile(x + dx * ratio, y + dy * ratio, 0);
+    }
+
+    private Missile waiting(double dt) {
+      return new Missile(x, y, Math.max(0, waitTime - dt));
     }
   }
 
@@ -101,21 +112,21 @@ public final class Circle implements Game {
     if (spawnTimer < 0) {
       missiles.add(randomBorderMissile());
       spawnTimer = spawnInterval;
-    }
+    } 
   }
 
   private Missile randomBorderMissile() {
     return switch (random.nextInt(4)) {
-      case 0 -> new Missile(random.nextDouble() * WIDTH, 0);
-      case 1 -> new Missile(random.nextDouble() * WIDTH, HEIGHT);
-      case 2 -> new Missile(0, random.nextDouble() * HEIGHT);
-      default -> new Missile(WIDTH, random.nextDouble() * HEIGHT);
+      case 0 -> new Missile(random.nextDouble() * WIDTH, 0, WAITING_INTERVAL);
+      case 1 -> new Missile(random.nextDouble() * WIDTH, HEIGHT, WAITING_INTERVAL);
+      case 2 -> new Missile(0, random.nextDouble() * HEIGHT, WAITING_INTERVAL);
+      default -> new Missile(WIDTH, random.nextDouble() * HEIGHT, WAITING_INTERVAL);
     };
   }
 
   private void moveMissiles(double dt, double difficulty) {
     double step = (BASE_MISSILE_SPEED + difficulty * 4) * dt;
-    missiles.replaceAll(m -> m.moveTowardsCenter(step));
+    missiles.replaceAll(m -> m.launching() ? m.moveTowardsCenter(step) : m.waiting(dt));
   }
 
   private boolean hitsRingWall(Missile m, double gapHalfAngle) {
