@@ -17,7 +17,7 @@ public final class AvoidView implements GameView {
   /** État du mini-jeu d'esquive lu pour produire le dessin. */
   private final Avoid avoider;
 
-  private final String touch = "UP | DOWN";
+  private final String touch = "↑ | ↓";
   /**
    * Crée une vue associée au mini-jeu fourni.
    *

@@ -28,7 +28,6 @@ public final class Avoid implements Game {
   public static final double CENTRE = WIDTH/2;
   /** Nombre de rangées disponibles pour le joueur et les missiles. */
   public static final int ROWS = 5;
-
   /** Vitesse de déplacement initiale d'un missile, en unités par seconde. */
   private static final double BASE_MISSILE_SPEED = 15;
   /** Intervalle initial entre deux apparitions de missiles, en secondes. */
